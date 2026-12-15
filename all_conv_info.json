@@ -1,0 +1,762 @@
+[{
+    "conversationState": 4,
+    "knowledgeUnits": [{
+            "description": "The speed at which the object is launched at the beginning of its motion.",
+            "knowledge_unit": "Initial Launch Velocity",
+            "symbol": "v\u2080",
+            "type": "input"
+        },
+        {
+            "description": "The angle at which the object is launched relative to the horizontal.",
+            "knowledge_unit": "Initial Launch Angle",
+            "symbol": "\u03b8",
+            "type": "input"
+        },
+        {
+            "description": "The total horizontal distance the object travels before landing.",
+            "knowledge_unit": "Distance Traveled",
+            "symbol": "d",
+            "type": "output"
+        },
+        {
+            "description": "The total time the object is in the air from launch to landing.",
+            "knowledge_unit": "Time of Flight",
+            "symbol": "t",
+            "type": "output"
+        },
+        {
+            "description": "The constant acceleration acting on the object due to gravity, approximately 9.81 m/s\u00b2.",
+            "knowledge_unit": "Acceleration due to Gravity",
+            "symbol": "g",
+            "type": "constant"
+        },
+        {
+            "description": "The horizontal distance covered by the projectile when it returns to the same vertical level.",
+            "knowledge_unit": "Range",
+            "symbol": "R",
+            "type": "output"
+        },
+        {
+            "description": "The change in vertical position of the object during its flight.",
+            "knowledge_unit": "Vertical Displacement",
+            "symbol": "y",
+            "type": "observation"
+        },
+        {
+            "description": "The change in horizontal position of the object during its flight.",
+            "knowledge_unit": "Horizontal Displacement",
+            "symbol": "x",
+            "type": "observation"
+        },
+        {
+            "description": "The force acting opposite to the relative motion of the object through the air.",
+            "knowledge_unit": "Drag Force",
+            "symbol": "F_d",
+            "type": "observation"
+        },
+        {
+            "description": "The amount of matter in the object, which affects its motion and the drag force experienced.",
+            "knowledge_unit": "Mass of the Object",
+            "symbol": "m",
+            "type": "constant"
+        }
+    ],
+    "labDescription": "This is a 2-dimensional kinematics lab. The goal here is to have the kids learn about how changing the initial launch velocity and initial launch angle of an object will affect things like the distance it travels. Conversely, we'd like for students to be able to apply the calculations in reverse, too. Given either the initial velocity or the initial angle, and given the distance the object traveled, the students should be able to calculate the missing value.",
+    "relationships": [{
+            "description": "The distance traveled (d) is directly affected by both the initial launch velocity (v\u2080) and the initial launch angle (\u03b8). Increasing the initial launch velocity increases the distance traveled, while optimizing the launch angle (typically around 45 degrees) also maximizes distance.",
+            "knowledge_units": [
+                "Initial Launch Velocity",
+                "Initial Launch Angle",
+                "Distance Traveled"
+            ],
+            "relationship": "Projectile Motion Equation"
+        },
+        {
+            "description": "The time of flight (t) is influenced by both the initial launch velocity (v\u2080) and the initial launch angle (\u03b8). A higher initial velocity or a more optimal angle will result in a longer time of flight.",
+            "knowledge_units": [
+                "Initial Launch Velocity",
+                "Initial Launch Angle",
+                "Time of Flight"
+            ],
+            "relationship": "Time of Flight Calculation"
+        },
+        {
+            "description": "The range (R) of a projectile is determined by the initial launch velocity (v\u2080) and the initial launch angle (\u03b8). A higher launch velocity or an angle closer to 45 degrees increases the range.",
+            "knowledge_units": [
+                "Initial Launch Velocity",
+                "Initial Launch Angle",
+                "Range"
+            ],
+            "relationship": "Range of Projectile"
+        },
+        {
+            "description": "The acceleration due to gravity (g) affects the time of flight (t) and the vertical displacement (y) of the projectile. An increase in g will decrease the time of flight and the maximum height reached.",
+            "knowledge_units": [
+                "Acceleration due to Gravity",
+                "Time of Flight",
+                "Vertical Displacement"
+            ],
+            "relationship": "Effect of Gravity on Motion"
+        },
+        {
+            "description": "The horizontal displacement (x) and vertical displacement (y) are independent of each other in projectile motion. Changes in the initial launch angle (\u03b8) will affect the ratio of these displacements but not their independence.",
+            "knowledge_units": [
+                "Horizontal Displacement",
+                "Vertical Displacement",
+                "Initial Launch Angle"
+            ],
+            "relationship": "Horizontal and Vertical Displacement"
+        },
+        {
+            "description": "The drag force (F_d) affects the overall motion of the projectile by reducing its horizontal distance traveled (d) and time of flight (t). An increase in drag force will decrease both the distance and time of flight.",
+            "knowledge_units": [
+                "Drag Force",
+                "Distance Traveled",
+                "Time of Flight"
+            ],
+            "relationship": "Drag Force Impact"
+        },
+        {
+            "description": "The mass of the object (m) influences the drag force (F_d) experienced during flight. A heavier object will experience less acceleration due to drag, potentially allowing it to travel further.",
+            "knowledge_units": [
+                "Mass of the Object",
+                "Drag Force"
+            ],
+            "relationship": "Mass and Drag Force"
+        },
+        {
+            "description": "The initial launch velocity (v\u2080) and initial launch angle (\u03b8) together determine the trajectory of the projectile. Changes in either parameter will alter the shape and distance of the trajectory.",
+            "knowledge_units": [
+                "Initial Launch Velocity",
+                "Initial Launch Angle",
+                "Distance Traveled"
+            ],
+            "relationship": "Initial Conditions and Trajectory"
+        },
+        {
+            "description": "Given the distance traveled (d) and either the initial launch velocity (v\u2080) or the initial launch angle (\u03b8), students can calculate the missing value using kinematic equations. A change in one variable will necessitate a recalculation of the other.",
+            "knowledge_units": [
+                "Distance Traveled",
+                "Initial Launch Velocity",
+                "Initial Launch Angle"
+            ],
+            "relationship": "Calculating Missing Values"
+        }
+    ],
+    "scrapedInfo": "Topics:\n- Kinematics\n- Air Resistance\n- Parabolic Curve\n- Vectors\n- Drag Force\n- Projectile Motion\n\nSample Learning Goals:\n- Determine how each parameter (initial height, initial angle, initial speed, mass, diameter, and altitude) affects the trajectory of an object, with and without air resistance.\n- Predict how varying the initial conditions will affect a projectile\u2019s path, and provide an explanation for the prediction.\n- Estimate where an object will land, given its initial conditions.\n- Determine that the x and y motion of a projectile are independent. \n- Investigate the variables that affect the drag force.\n- Describe the the effect that the drag force has on the velocity and acceleration.\n- Discuss projectile motion using common vocabulary (such as: launch angle, initial speed, initial height, range, time)."
+},
+{
+    "conversationState": 4,
+    "knowledgeUnits": [{
+            "description": "The amount of matter in an object, typically measured in grams or kilograms.",
+            "knowledge_unit": "Mass",
+            "symbol": "m",
+            "type": "input"
+        },
+        {
+            "description": "The amount of space an object occupies, usually measured in liters or cubic centimeters.",
+            "knowledge_unit": "Volume",
+            "symbol": "V",
+            "type": "input"
+        },
+        {
+            "description": "The mass per unit volume of an object, calculated as mass divided by volume.",
+            "knowledge_unit": "Density",
+            "symbol": "\u03c1",
+            "type": "input"
+        },
+        {
+            "description": "The upward force exerted by a fluid on a submerged object, equal to the weight of the fluid displaced.",
+            "knowledge_unit": "Buoyant Force",
+            "symbol": "F_b",
+            "type": "output"
+        },
+        {
+            "description": "The weight of the fluid that is displaced by a submerged object, which determines the buoyant force.",
+            "knowledge_unit": "Weight of Displaced Fluid",
+            "symbol": "W_d",
+            "type": "output"
+        },
+        {
+            "description": "The weight of an object when it is submerged in a fluid, which is less than its actual weight due to buoyancy.",
+            "knowledge_unit": "Apparent Weight",
+            "symbol": "W_a",
+            "type": "output"
+        },
+        {
+            "description": "A principle stating that the buoyant force on a submerged object is equal to the weight of the fluid it displaces.",
+            "knowledge_unit": "Archimedes' Principle",
+            "symbol": "AP",
+            "type": "observation"
+        },
+        {
+            "description": "The ratio of the density of an object to the density of a fluid, used to predict whether it will sink or float.",
+            "knowledge_unit": "Relative Density",
+            "symbol": "RD",
+            "type": "observation"
+        },
+        {
+            "description": "The condition where the buoyant force equals the gravitational force acting on an object, resulting in equilibrium.",
+            "knowledge_unit": "Balanced Force",
+            "symbol": "F_b = F_g",
+            "type": "observation"
+        },
+        {
+            "description": "The concept of controlling buoyancy to allow a submarine to float, sink, or remain at a specific depth.",
+            "knowledge_unit": "Submarine Principle",
+            "symbol": "SP",
+            "type": "observation"
+        }
+    ],
+    "labDescription": "In this lab, we're going to be exploring the buoyancy of various objects. In this lab, students will be changing the basic properties (mass, volume, and density) of two objects and observing what happens to the other values.",
+    "relationships": [{
+            "description": "Density (\u03c1) is calculated as mass (m) divided by volume (V). If the mass increases while the volume remains constant, the density increases. Conversely, if the volume increases while the mass remains constant, the density decreases.",
+            "knowledge_units": [
+                "Mass",
+                "Volume",
+                "Density"
+            ],
+            "relationship": "Density Calculation"
+        },
+        {
+            "description": "According to Archimedes' Principle, the buoyant force (F_b) on a submerged object is equal to the weight of the fluid displaced (W_d). If the volume of the object increases, it displaces more fluid, increasing the buoyant force.",
+            "knowledge_units": [
+                "Buoyant Force",
+                "Weight of Displaced Fluid",
+                "Volume"
+            ],
+            "relationship": "Buoyant Force and Weight of Displaced Fluid"
+        },
+        {
+            "description": "The apparent weight (W_a) of an object submerged in a fluid is equal to its actual weight minus the buoyant force (F_b). If the buoyant force increases, the apparent weight decreases, making the object feel lighter in the fluid.",
+            "knowledge_units": [
+                "Apparent Weight",
+                "Buoyant Force"
+            ],
+            "relationship": "Apparent Weight and Buoyant Force"
+        },
+        {
+            "description": "Relative density (RD) compares the density of an object to the density of the fluid. If the relative density is less than 1, the object will float; if it is greater than 1, the object will sink. Changes in the object's density affect its buoyancy.",
+            "knowledge_units": [
+                "Relative Density",
+                "Density"
+            ],
+            "relationship": "Relative Density and Buoyancy"
+        },
+        {
+            "description": "The condition of balanced forces (F_b = F_g) occurs when the buoyant force equals the gravitational force acting on the object. If the mass of the object increases, the gravitational force increases, potentially disrupting this balance.",
+            "knowledge_units": [
+                "Balanced Force",
+                "Buoyant Force",
+                "Weight of Displaced Fluid"
+            ],
+            "relationship": "Balanced Force Condition"
+        },
+        {
+            "description": "The Submarine Principle (SP) involves controlling buoyancy to allow a submarine to float, sink, or remain at a specific depth. Adjusting the mass of water in the submarine changes its overall density, affecting its buoyancy.",
+            "knowledge_units": [
+                "Submarine Principle",
+                "Density",
+                "Buoyant Force"
+            ],
+            "relationship": "Submarine Principle and Buoyancy Control"
+        },
+        {
+            "description": "The volume (V) of an object directly affects the buoyant force (F_b) it experiences. Increasing the volume of an object increases the amount of fluid displaced, thereby increasing the buoyant force acting on it.",
+            "knowledge_units": [
+                "Volume",
+                "Buoyant Force"
+            ],
+            "relationship": "Volume and Buoyant Force"
+        },
+        {
+            "description": "The weight of the displaced fluid (W_d) is determined by the volume of fluid displaced and its density. If the volume of the object increases, it displaces more fluid, increasing the weight of the displaced fluid.",
+            "knowledge_units": [
+                "Mass",
+                "Weight of Displaced Fluid",
+                "Volume"
+            ],
+            "relationship": "Mass and Weight of Displaced Fluid"
+        },
+        {
+            "description": "The density (\u03c1) of an object is crucial for predicting whether it will sink or float. If the object's density is greater than the fluid's density, it will sink; if less, it will float. Changes in density directly affect this prediction.",
+            "knowledge_units": [
+                "Density",
+                "Relative Density"
+            ],
+            "relationship": "Density and Sinking/Floating Prediction"
+        },
+        {
+            "description": "Archimedes' Principle (AP) states that the buoyant force on a submerged object is equal to the weight of the fluid it displaces. Changes in the object's volume or density will affect the buoyant force and thus its behavior in the fluid.",
+            "knowledge_units": [
+                "Archimedes' Principle",
+                "Buoyant Force",
+                "Volume"
+            ],
+            "relationship": "Archimedes' Principle and Object Behavior"
+        }
+    ],
+    "scrapedInfo": "Topics:\n- Archimedes' Principle\n- Buoyancy\n- Density\n- Balanced Force\n\nSample Learning Goals:\n- Identify the variables that affect whether an object sinks or floats in a liquid.\n- Predict whether an object will sink or float when placed in a liquid.\n- Describe the forces that act on a completely or partially submerged object.\n- Predict the apparent weight of a completely or partially submerged object of known mass and volume.\n- Relate the buoyant force on an object to the weight of the liquid it displaces (Archimedes\u2019 Principle).\n- Describe how the buoyant force is related to an object's relative density to the fluid.\n- Compare the buoyancy of objects with different shapes and the same volume.\n- Explain how to control that an object floats, sinks, or stays at depth without sinking to the bottom.\n- Understand the basic principle of a submarine.\n- Calculate the weight that a boat can carry without sinking."
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The vertical distance from a reference point, often measured in meters.",
+            "knowledge_unit": "Height",
+            "symbol": "h",
+            "type": "input"
+        }, {
+            "description": "The rate at which an object covers distance, typically measured in meters per second (m/s).",
+            "knowledge_unit": "Speed",
+            "symbol": "v",
+            "type": "output"
+        }, {
+            "description": "The resistance that one surface or object encounters when moving over another, often measured in Newtons (N).",
+            "knowledge_unit": "Friction",
+            "symbol": "f",
+            "type": "input"
+        }, {
+            "description": "The energy an object possesses due to its height in a gravitational field, calculated as PE_g = mgh.",
+            "knowledge_unit": "Gravitational Potential Energy",
+            "symbol": "PE_g",
+            "type": "output"
+        }, {
+            "description": "The energy an object has due to its motion, calculated as KE = 0.5mv\u00b2.",
+            "knowledge_unit": "Kinetic Energy",
+            "symbol": "KE",
+            "type": "output"
+        }, {
+            "description": "The amount of matter in an object, typically measured in kilograms (kg).",
+            "knowledge_unit": "Mass",
+            "symbol": "m",
+            "type": "input"
+        }, {
+            "description": "The principle stating that energy cannot be created or destroyed, only transformed from one form to another.",
+            "knowledge_unit": "Energy Conservation",
+            "symbol": "E_con",
+            "type": "observation"
+        }],
+        "labDescription": "The goal of the lab is to learn the relationship between height and speed, friction and speed, height and energy.",
+        "relationships": [{
+            "description": "As height (h) increases, the gravitational potential energy (PE_g) of an object also increases, given by the formula PE_g = mgh. If height decreases, PE_g decreases proportionally.",
+            "knowledge_units": ["Height", "Gravitational Potential Energy"],
+            "relationship": "Height and Gravitational Potential Energy"
+        }, {
+            "description": "An increase in height (h) leads to an increase in speed (v) as the object descends, due to the conversion of gravitational potential energy into kinetic energy. If height decreases, speed will also decrease as energy is lost.",
+            "knowledge_units": ["Height", "Speed"],
+            "relationship": "Height and Speed"
+        }, {
+            "description": "Increased friction (f) results in a decrease in speed (v) as more energy is lost to overcoming resistance. Conversely, reducing friction allows for an increase in speed.",
+            "knowledge_units": ["Friction", "Speed"],
+            "relationship": "Friction and Speed"
+        }, {
+            "description": "Kinetic energy (KE) increases with mass (m) and speed (v), as described by the equation KE = 0.5mv\u00b2. If mass increases while speed remains constant, kinetic energy increases.",
+            "knowledge_units": ["Mass", "Kinetic Energy"],
+            "relationship": "Mass and Kinetic Energy"
+        }, {
+            "description": "Gravitational potential energy (PE_g) increases with mass (m) and height (h), as described by the equation PE_g = mgh. If mass increases while height remains constant, potential energy increases.",
+            "knowledge_units": ["Mass", "Gravitational Potential Energy"],
+            "relationship": "Mass and Gravitational Potential Energy"
+        }, {
+            "description": "Kinetic energy (KE) is directly proportional to the square of speed (v), as given by KE = 0.5mv\u00b2. An increase in speed results in a quadratic increase in kinetic energy.",
+            "knowledge_units": ["Kinetic Energy", "Speed"],
+            "relationship": "Kinetic Energy and Speed"
+        }, {
+            "description": "As height (h) decreases, gravitational potential energy is converted into kinetic energy (KE), resulting in an increase in speed (v). If height increases, kinetic energy decreases as the object gains potential energy.",
+            "knowledge_units": ["Height", "Kinetic Energy"],
+            "relationship": "Height and Kinetic Energy"
+        }],
+        "scrapedInfo": "Topics:\n- Conservation of Energy\n- Kinetic Energy\n- Potential Energy\n- Thermal Energy\n- Friction\n- Energy\n\nSample Learning Goals:\n- Explain the Conservation of Mechanical Energy using kinetic, gravitational potential, and thermal energy.\n- Describe how changing the mass, friction, or gravity affects the skater's energy.\n- Predict position or estimate speed from energy bar graph or pie chart.\n- Calculate speed or height at one position from information about a different position.\n- Describe what happens to the energy in the system when the reference height changes.\n- Design a skate park using the concepts of mechanical energy and energy conservation."
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The energy an object possesses due to its motion, calculated as 1/2 mv\u00b2.",
+            "knowledge_unit": "Kinetic Energy",
+            "symbol": "KE",
+            "type": "output"
+        }, {
+            "description": "The amount of matter in an object, typically measured in kilograms.",
+            "knowledge_unit": "Mass",
+            "symbol": "m",
+            "type": "input"
+        }, {
+            "description": "The rate at which an object covers distance, measured in meters per second.",
+            "knowledge_unit": "Speed",
+            "symbol": "v",
+            "type": "input"
+        }, {
+            "description": "The energy stored in an object due to its position or configuration, often gravitational.",
+            "knowledge_unit": "Potential Energy",
+            "symbol": "PE",
+            "type": "output"
+        }, {
+            "description": "The resistance that one surface or object encounters when moving over another, affecting energy transfer.",
+            "knowledge_unit": "Friction",
+            "symbol": "f",
+            "type": "observation"
+        }, {
+            "description": "The internal energy present in a system due to its temperature, often resulting from kinetic energy.",
+            "knowledge_unit": "Thermal Energy",
+            "symbol": "TE",
+            "type": "output"
+        }, {
+            "description": "A principle stating that energy cannot be created or destroyed, only transformed from one form to another.",
+            "knowledge_unit": "Conservation of Energy",
+            "symbol": "E_conserve",
+            "type": "observation"
+        }, {
+            "description": "The potential energy held by an object because of its height above the ground, calculated as mgh.",
+            "knowledge_unit": "Gravitational Potential Energy",
+            "symbol": "GPE",
+            "type": "output"
+        }, {
+            "description": "The vertical distance of an object above a reference point, often the ground, affecting potential energy.",
+            "knowledge_unit": "Height",
+            "symbol": "h",
+            "type": "input"
+        }, {
+            "description": "The change in energy of an object as it interacts with its environment, indicating energy movement.",
+            "knowledge_unit": "Energy Transfer",
+            "symbol": "\u0394E",
+            "type": "observation"
+        }],
+        "labDescription": "The Goals are Standard 1: Construct and interpret graphical displays of data to describe the relationships of kinetic energy to the mass of an object and to the speed of an object. The second goal is Standard 2: Construct, use, and present arguments to support the claim that when the kinetic energy of an object changes, energy is transferred to or from the object.",
+        "relationships": [{
+            "description": "Kinetic energy (KE) is directly proportional to the mass (m) of an object. If the mass increases while speed remains constant, the kinetic energy increases. Conversely, if mass decreases, kinetic energy decreases.",
+            "knowledge_units": ["Kinetic Energy", "Mass"],
+            "relationship": "Kinetic Energy and Mass"
+        }, {
+            "description": "Kinetic energy (KE) is proportional to the square of the speed (v) of an object. If the speed increases, the kinetic energy increases exponentially. A decrease in speed results in a significant decrease in kinetic energy.",
+            "knowledge_units": ["Kinetic Energy", "Speed"],
+            "relationship": "Kinetic Energy and Speed"
+        }, {
+            "description": "Gravitational potential energy (GPE) is directly proportional to the height (h) of an object. Increasing the height increases the potential energy, while decreasing the height reduces potential energy.",
+            "knowledge_units": ["Gravitational Potential Energy", "Height"],
+            "relationship": "Potential Energy and Height"
+        }, {
+            "description": "The principle of conservation of energy (E_conserve) states that the total energy in a closed system remains constant. Changes in kinetic energy (KE) must be balanced by changes in potential energy (PE) or thermal energy (TE).",
+            "knowledge_units": ["Conservation of Energy", "Kinetic Energy", "Potential Energy", "Thermal Energy"],
+            "relationship": "Conservation of Energy and Kinetic Energy"
+        }, {
+            "description": "Friction (f) affects energy transfer (\u0394E) by converting kinetic energy (KE) into thermal energy (TE). Increased friction results in more energy being lost as heat, reducing the kinetic energy available for motion.",
+            "knowledge_units": ["Friction", "Energy Transfer", "Kinetic Energy", "Thermal Energy"],
+            "relationship": "Friction and Energy Transfer"
+        }],
+        "scrapedInfo": "Topics:\n- Conservation of Energy\n- Kinetic Energy\n- Potential Energy\n- Thermal Energy\n- Friction\n- Energy\n\nSample Learning Goals:\n- Explain the Conservation of Mechanical Energy using kinetic, gravitational potential, and thermal energy.\n- Describe how changing the mass, friction, or gravity affects the skater's energy.\n- Predict position or estimate speed from energy bar graph or pie chart.\n- Calculate speed or height at one position from information about a different position.\n- Describe what happens to the energy in the system when the reference height changes.\n- Design a skate park using the concepts of mechanical energy and energy conservation."
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The principle stating that energy cannot be created or destroyed, only transformed from one form to another.",
+            "knowledge_unit": "Energy Conservation",
+            "symbol": "E_conserve",
+            "type": "observation"
+        }, {
+            "description": "The energy an object possesses due to its motion.",
+            "knowledge_unit": "Kinetic Energy",
+            "symbol": "KE",
+            "type": "output"
+        }, {
+            "description": "The energy stored in an object as it is raised above the ground, dependent on its height and mass.",
+            "knowledge_unit": "Gravitational Potential Energy",
+            "symbol": "PE_g",
+            "type": "output"
+        }, {
+            "description": "The energy that comes from the temperature of an object, often due to friction or heat transfer.",
+            "knowledge_unit": "Thermal Energy",
+            "symbol": "TE",
+            "type": "output"
+        }, {
+            "description": "The amount of matter in an object, which affects its kinetic and potential energy.",
+            "knowledge_unit": "Mass",
+            "symbol": "m",
+            "type": "input"
+        }, {
+            "description": "The vertical distance of an object above a reference point, affecting its gravitational potential energy.",
+            "knowledge_unit": "Height",
+            "symbol": "h",
+            "type": "input"
+        }, {
+            "description": "The resistance that one surface or object encounters when moving over another, affecting energy loss.",
+            "knowledge_unit": "Friction",
+            "symbol": "f",
+            "type": "input"
+        }, {
+            "description": "The acceleration due to gravity, which influences the gravitational potential energy of an object.",
+            "knowledge_unit": "Gravity",
+            "symbol": "g",
+            "type": "constant"
+        }, {
+            "description": "The sum of kinetic and potential energy in a system, which remains constant in the absence of friction.",
+            "knowledge_unit": "Total Mechanical Energy",
+            "symbol": "E_mech",
+            "type": "observation"
+        }, {
+            "description": "The rate at which an object covers distance, which can be calculated from kinetic energy.",
+            "knowledge_unit": "Speed",
+            "symbol": "v",
+            "type": "output"
+        }],
+        "labDescription": "in this lab 8th grade students should be able to explain the Conservation of Mechanical Energy using kinetic, gravitational potential, and thermal energy.",
+        "relationships": [{
+            "description": "The total mechanical energy (E_mech) of a system remains constant if there is no friction. If kinetic energy (KE) increases, gravitational potential energy (PE_g) must decrease, and vice versa.",
+            "knowledge_units": ["Total Mechanical Energy", "Kinetic Energy", "Gravitational Potential Energy"],
+            "relationship": "Total Mechanical Energy Conservation"
+        }, {
+            "description": "Kinetic energy (KE) is directly proportional to the square of the speed (v) of an object. If the speed increases, the kinetic energy increases exponentially.",
+            "knowledge_units": ["Kinetic Energy", "Speed"],
+            "relationship": "Kinetic Energy and Speed"
+        }, {
+            "description": "Gravitational potential energy (PE_g) increases as height (h) increases. If an object's height is raised, its potential energy increases, assuming mass (m) and gravity (g) remain constant.",
+            "knowledge_units": ["Gravitational Potential Energy", "Height", "Mass", "Gravity"],
+            "relationship": "Gravitational Potential Energy and Height"
+        }, {
+            "description": "Friction (f) converts mechanical energy into thermal energy (TE), leading to a decrease in total mechanical energy. An increase in friction results in more energy being transformed into thermal energy.",
+            "knowledge_units": ["Friction", "Thermal Energy", "Total Mechanical Energy"],
+            "relationship": "Energy Loss due to Friction"
+        }, {
+            "description": "Kinetic energy (KE) is directly proportional to mass (m). If the mass of an object increases while its speed remains constant, its kinetic energy increases.",
+            "knowledge_units": ["Kinetic Energy", "Mass"],
+            "relationship": "Mass and Kinetic Energy"
+        }, {
+            "description": "Gravitational potential energy (PE_g) is directly proportional to height (h). If the height of an object increases, its potential energy increases, assuming mass (m) and gravity (g) are constant.",
+            "knowledge_units": ["Gravitational Potential Energy", "Height"],
+            "relationship": "Height and Gravitational Potential Energy"
+        }, {
+            "description": "Thermal energy (TE) increases with increased friction (f). As friction increases, more mechanical energy is converted into thermal energy, reducing the total mechanical energy available.",
+            "knowledge_units": ["Thermal Energy", "Friction", "Total Mechanical Energy"],
+            "relationship": "Thermal Energy and Friction"
+        }, {
+            "description": "According to the principle of energy conservation (E_conserve), the total mechanical energy (E_mech) remains constant in a closed system without external forces. Changes in kinetic or potential energy will balance each other out.",
+            "knowledge_units": ["Energy Conservation", "Total Mechanical Energy"],
+            "relationship": "Total Mechanical Energy and Energy Conservation"
+        }, {
+            "description": "The speed (v) of an object can be calculated from its kinetic energy (KE) using the formula KE = 0.5 * m * v^2. An increase in kinetic energy will result in an increase in speed, assuming mass remains constant.",
+            "knowledge_units": ["Speed", "Kinetic Energy", "Mass"],
+            "relationship": "Speed and Kinetic Energy Calculation"
+        }, {
+            "description": "Gravitational potential energy (PE_g) is influenced by gravity (g). If the acceleration due to gravity increases, the potential energy of an object at a given height increases.",
+            "knowledge_units": ["Gravitational Potential Energy", "Gravity"],
+            "relationship": "Gravity and Gravitational Potential Energy"
+        }],
+        "scrapedInfo": "Topics:\n- Conservation of Energy\n- Kinetic Energy\n- Potential Energy\n- Thermal Energy\n- Friction\n- Energy\n\nSample Learning Goals:\n- Explain the Conservation of Mechanical Energy using kinetic, gravitational potential, and thermal energy.\n- Describe how changing the mass, friction, or gravity affects the skater's energy.\n- Predict position or estimate speed from energy bar graph or pie chart.\n- Calculate speed or height at one position from information about a different position.\n- Describe what happens to the energy in the system when the reference height changes.\n- Design a skate park using the concepts of mechanical energy and energy conservation."
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The force of attraction between two masses due to gravity.",
+            "knowledge_unit": "Gravitational Force",
+            "symbol": "F_g",
+            "type": "output"
+        }, {
+            "description": "The amount of matter in an object, which affects the strength of gravitational force.",
+            "knowledge_unit": "Mass",
+            "symbol": "m",
+            "type": "input"
+        }, {
+            "description": "The separation between two masses, which inversely affects the gravitational force.",
+            "knowledge_unit": "Distance",
+            "symbol": "d",
+            "type": "input"
+        }, {
+            "description": "The acceleration experienced by an object due to the gravitational force acting on it.",
+            "knowledge_unit": "Acceleration due to Gravity",
+            "symbol": "g",
+            "type": "constant"
+        }, {
+            "description": "The force exerted by gravity on an object, calculated as the product of mass and gravitational acceleration.",
+            "knowledge_unit": "Weight",
+            "symbol": "W",
+            "type": "output"
+        }, {
+            "description": "The velocity required for an object to maintain a stable orbit around a mass due to gravity.",
+            "knowledge_unit": "Orbital Velocity",
+            "symbol": "v_o",
+            "type": "output"
+        }, {
+            "description": "A constant that appears in the equation for gravitational force, representing the strength of gravity.",
+            "knowledge_unit": "Gravitational Constant",
+            "symbol": "G",
+            "type": "constant"
+        }, {
+            "description": "The energy stored in an object due to its position in a gravitational field.",
+            "knowledge_unit": "Potential Energy",
+            "symbol": "U",
+            "type": "output"
+        }, {
+            "description": "The minimum velocity needed for an object to break free from a gravitational field without further propulsion.",
+            "knowledge_unit": "Escape Velocity",
+            "symbol": "v_e",
+            "type": "output"
+        }],
+        "labDescription": "The goal of this lab is to identify the variables that affect the strength of gravity and predict how motion would change if gravity was stronger or weaker.",
+        "relationships": [{
+            "description": "The gravitational force (F_g) is directly proportional to the mass (m) of the objects involved. If the mass of either object increases, the gravitational force between them also increases.",
+            "knowledge_units": ["Gravitational Force", "Mass"],
+            "relationship": "Gravitational Force and Mass"
+        }, {
+            "description": "The gravitational force (F_g) is inversely proportional to the square of the distance (d) between the two masses. If the distance increases, the gravitational force decreases significantly.",
+            "knowledge_units": ["Gravitational Force", "Distance"],
+            "relationship": "Gravitational Force and Distance"
+        }, {
+            "description": "Orbital velocity (v_o) is dependent on the gravitational force (F_g) acting on an object. If the gravitational force increases, the required orbital velocity also increases.",
+            "knowledge_units": ["Orbital Velocity", "Gravitational Force"],
+            "relationship": "Orbital Velocity and Gravitational Force"
+        }, {
+            "description": "Escape velocity (v_e) is determined by the gravitational force (F_g) acting on an object. An increase in gravitational force results in a higher escape velocity.",
+            "knowledge_units": ["Escape Velocity", "Gravitational Force"],
+            "relationship": "Escape Velocity and Gravitational Force"
+        }, {
+            "description": "The gravitational force (F_g) is what keeps objects in orbital motion. If the gravitational force changes, the characteristics of the orbit (such as speed and radius) will also change.",
+            "knowledge_units": ["Gravitational Force", "Orbital Velocity"],
+            "relationship": "Gravitational Force and Orbital Motion"
+        }],
+        "scrapedInfo": "Topics:\n- Gravitational Force\n- Circular Motion\n- Astronomy\n\nSample Learning Goals:\n- Describe the relationship between the Sun, Earth, Moon and space station, including orbits and positions\n- Describe the size and distance between the Sun, Earth, Moon and space station\n- Explain how gravity controls the motion of our solar system\n- Identify the variables that affect the strength of gravity\n- Predict how motion would change if gravity was stronger or weaker"
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The proportion of individuals in a population that survive to reproduce.",
+            "knowledge_unit": "Survival Rate",
+            "symbol": "S",
+            "type": "output"
+        }, {
+            "description": "The total number of individuals in a population at a given time.",
+            "knowledge_unit": "Population Size",
+            "symbol": "N",
+            "type": "observation"
+        }, {
+            "description": "The diversity of gene frequencies within a population.",
+            "knowledge_unit": "Genetic Variation",
+            "symbol": "V",
+            "type": "observation"
+        }, {
+            "description": "The ability of an organism to survive and reproduce in its environment.",
+            "knowledge_unit": "Fitness",
+            "symbol": "W",
+            "type": "observation"
+        }, {
+            "description": "The external factors that influence the survival and reproduction of individuals in a population.",
+            "knowledge_unit": "Selection Pressure",
+            "symbol": "P",
+            "type": "input"
+        }, {
+            "description": "The average time between the birth of an individual and the birth of its offspring.",
+            "knowledge_unit": "Generational Time",
+            "symbol": "T",
+            "type": "constant"
+        }, {
+            "description": "The maximum population size that an environment can sustain indefinitely.",
+            "knowledge_unit": "Carrying Capacity",
+            "symbol": "K",
+            "type": "constant"
+        }, {
+            "description": "Mutations are introduced to a population at random.",
+            "knowledge_unit": "Random Mutation",
+            "symbol": "RM",
+            "type": "input"
+        }],
+        "labDescription": "In this lab 8th grade students should learn how natural selection changes the rabbit species over time.",
+        "relationships": [{
+            "description": "As selection pressure increases (e.g., more predators), the survival rate of individuals in the population may decrease, leading to fewer individuals surviving to reproduce.",
+            "knowledge_units": ["Survival Rate", "Selection Pressure"],
+            "relationship": "Survival Rate and Selection Pressure"
+        }, {
+            "description": "If the population size exceeds the carrying capacity of the environment, it can lead to resource depletion, which may decrease the survival rate and overall fitness of the population.",
+            "knowledge_units": ["Population Size", "Carrying Capacity"],
+            "relationship": "Population Size and Carrying Capacity"
+        }, {
+            "description": "Higher genetic variation within a population can lead to increased fitness, as it provides a greater chance for individuals to possess traits that enhance survival and reproduction under changing environmental conditions.",
+            "knowledge_units": ["Genetic Variation", "Fitness"],
+            "relationship": "Genetic Variation and Fitness"
+        }, {
+            "description": "Random mutations introduce new genetic variations into a population, which can affect the overall genetic variation and potentially influence the survival rate and fitness of individuals.",
+            "knowledge_units": ["Random Mutation", "Genetic Variation"],
+            "relationship": "Random Mutation and Genetic Variation"
+        }, {
+            "description": "A shorter generational time can lead to a faster increase in population size, assuming that the survival rate and fitness of individuals remain high.",
+            "knowledge_units": ["Generational Time", "Population Size"],
+            "relationship": "Generational Time and Population Size"
+        }, {
+            "description": "Increased selection pressure can lead to a decrease in fitness for individuals that do not possess advantageous traits, thereby affecting their survival and reproductive success.",
+            "knowledge_units": ["Selection Pressure", "Fitness"],
+            "relationship": "Selection Pressure and Fitness"
+        }, {
+            "description": "If the population size approaches the carrying capacity, the survival rate may stabilize; however, if it exceeds this capacity, the survival rate may decline due to resource limitations.",
+            "knowledge_units": ["Carrying Capacity", "Survival Rate"],
+            "relationship": "Carrying Capacity and Survival Rate"
+        }, {
+            "description": "The fitness of individuals can be influenced by the level of genetic variation in the population, as diverse traits may provide better adaptation to environmental changes.",
+            "knowledge_units": ["Fitness", "Genetic Variation"],
+            "relationship": "Fitness and Genetic Variation"
+        }, {
+            "description": "Selection pressure can determine which random mutations are beneficial or detrimental, influencing the genetic makeup of future generations.",
+            "knowledge_units": ["Selection Pressure", "Random Mutation"],
+            "relationship": "Selection Pressure and Random Mutation"
+        }, {
+            "description": "An increase in population size can lead to competition for resources, which may decrease the survival rate if the resources are limited.",
+            "knowledge_units": ["Survival Rate", "Population Size"],
+            "relationship": "Survival Rate and Population Size"
+        }],
+        "scrapedInfo": "Topics:\n- Mutation\n- Genetics\n- Selection\n\nSample Learning Goals:\n- Determine which mutations are favored by the selection agents of predators and food variety and which mutations are neutral. \n- Describe which traits change the survivability of an organism in different environments.\n- Experiment with environments which produce a stable population of bunnies, a population that dies out, and a population that takes over the world. \n- Track genes through multiple generations. \n- Compare how dominant and recessive genes get passed onto offspring."
+},
+{
+        "conversationState": 4,
+        "knowledgeUnits": [{
+            "description": "The frequency at which mutations occur in a given population over time.",
+            "knowledge_unit": "Mutation Rate",
+            "symbol": "\u03bc",
+            "type": "input"
+        }, {
+            "description": "A measure of an organism's ability to survive and reproduce in its environment.",
+            "knowledge_unit": "Fitness",
+            "symbol": "F",
+            "type": "output"
+        }, {
+            "description": "The impact of predators on the survival rates of prey species.",
+            "knowledge_unit": "Predation Pressure",
+            "symbol": "P",
+            "type": "input"
+        }, {
+            "description": "A measure of how well an organism blends into its environment to avoid predation.",
+            "knowledge_unit": "Camouflage Effectiveness",
+            "symbol": "C",
+            "type": "observation"
+        }, {
+            "description": "The number of offspring produced by a given organism in a generation.",
+            "knowledge_unit": "Offspring Count",
+            "symbol": "N",
+            "type": "output"
+        }, {
+            "description": "The diversity of gene frequencies within a population.",
+            "knowledge_unit": "Genetic Variation",
+            "symbol": "V",
+            "type": "observation"
+        }, {
+            "description": "The percentage of individuals in a population that survive to reproduce.",
+            "knowledge_unit": "Survival Rate",
+            "symbol": "S",
+            "type": "output"
+        }],
+        "labDescription": "The goal of the lab is for students to understand that mutations happen at random. When a mutation occurs it can be positive, negative or have no effect. Natural selection occurs when when a random mutation is adaptive and increases the species fitness. I want them to notice that when a predator is added to the simulation that the bunnies that camouflaged into their environment survived at a higher rate and produced more offspring than bunnies that did not camouflage. ",
+        "relationships": [{
+            "description": "As predation pressure (P) increases, the survival rate (S) of prey species typically decreases, especially for those lacking effective camouflage. This relationship highlights the impact of predators on the population dynamics of prey.",
+            "knowledge_units": ["Predation Pressure", "Survival Rate"],
+            "relationship": "Predation Pressure and Survival Rate"
+        }, {
+            "description": "Higher camouflage effectiveness (C) leads to an increased survival rate (S) among prey, as those that blend into their environment are less likely to be detected by predators.",
+            "knowledge_units": ["Camouflage Effectiveness", "Survival Rate"],
+            "relationship": "Camouflage Effectiveness and Survival Rate"
+        }, {
+            "description": "Organisms with higher fitness (F) tend to produce more offspring (N), as they are better adapted to their environment and more likely to survive and reproduce.",
+            "knowledge_units": ["Fitness", "Offspring Count"],
+            "relationship": "Fitness and Offspring Count"
+        }, {
+            "description": "Increased predation pressure (P) can lead to a decrease in offspring count (N) as fewer individuals survive to reproduce, particularly if they lack advantageous traits.",
+            "knowledge_units": ["Predation Pressure", "Offspring Count"],
+            "relationship": "Predation Pressure and Offspring Count"
+        }],
+        "scrapedInfo": "Topics:\n- Mutation\n- Genetics\n- Selection\n\nSample Learning Goals:\n- Determine which mutations are favored by the selection agents of predators and food variety and which mutations are neutral. \n- Describe which traits change the survivability of an organism in different environments.\n- Experiment with environments which produce a stable population of bunnies, a population that dies out, and a population that takes over the world. \n- Track genes through multiple generations. \n- Compare how dominant and recessive genes get passed onto offspring."
+}
+]

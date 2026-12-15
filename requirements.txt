@@ -1,0 +1,12 @@
+torch==2.6.0
+transformers==4.51.2
+accelerate==1.6.0
+bitsandbytes==0.45.0
+thefuzz==0.22.1
+argparse==1.4.0
+tqdm==4.67.1
+flash-attention==1.0.0
+openai==1.76.2
+google-generativeai==0.8.4
+anthropic==0.45.2
+vllm==0.8.5.post1
