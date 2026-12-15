@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark in your research, please cite our paper."
+title: "SimPal Goal-Aligned Question Generation"
+authors:
+  - family-names: Knipper
+    given-names: R. Alexander
+  - family-names: Dey
+    given-names: Indrani
+  - family-names: Sarkar
+    given-names: Souvika
+  - family-names: Narayanan
+    given-names: Hari
+  - family-names: Puntambekar
+    given-names: Sadhana
+  - family-names: Karmaker
+    given-names: Santu
+repository-code: "https://github.com/BridgeAI-Lab/SimPal-Question-Generation"
+url: "https://bridgeai-lab.github.io/SimPal-Question-Generation"
+preferred-citation:
+  type: article
+  title: "Instructional Goal-Aligned Question Generation for Student Evaluation in Virtual Lab Settings: How Closely Do LLMs Actually Align?"
+  authors:
+    - family-names: Knipper
+      given-names: R. Alexander
+    - family-names: Dey
+      given-names: Indrani
+    - family-names: Sarkar
+      given-names: Souvika
+    - family-names: Narayanan
+      given-names: Hari
+    - family-names: Puntambekar
+      given-names: Sadhana
+    - family-names: Karmaker
+      given-names: Santu
+  year: 2025
+  doi: "10.48550/arXiv.2510.06411"
+  url: "https://arxiv.org/abs/2510.06411"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2510.06411"
+    - type: other
+      value: "arXiv:2510.06411"
+      description: "arXiv preprint"
