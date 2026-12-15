@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructional Goal-Aligned Question Generation</title>
+<script>
+const root = document.documentElement;
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let choice;
+try { choice = localStorage.getItem('theme'); } catch {}
+function applyTheme() {
+  root.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  const diagram = document.getElementById('diagram');
+  if (diagram) {
+    const theme = root.dataset.theme;
+    const asset = new Image();
+    asset.onload = () => {
+      if (root.dataset.theme !== theme) return;
+      diagram.href = asset.src;
+      diagram.querySelector('img').src = asset.src;
+      diagram.classList.add('themed');
+    };
+    asset.onerror = () => {
+      if (root.dataset.theme !== theme) return;
+      diagram.href = 'framework.png';
+      diagram.querySelector('img').src = 'framework.png';
+      diagram.classList.remove('themed');
+    };
+    asset.src = 'framework-' + theme + '.png';
+  }
+  document.querySelector('#theme')?.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+}
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+</script>
+<link rel="stylesheet" href="style.css"></head>
+<body id="top">
+
+<header><div class="bar">
+<a class="brand" href="https://github.com/BridgeAI-Lab">Bridge-AI Lab</a>
+<nav aria-label="Paper sections">
+<a href="#abstract">Abstract</a><a href="#framework">Framework</a><a href="#findings">Findings</a><a href="#evaluation">Evaluation</a><a href="#lab">Lab</a><a class="up" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></a></nav>
+<button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button></div></header>
+<div class="hero">
+<div class="venue">AAAI <span>✦</span> AISI-Education</div>
+<h1>Instructional Goal-Aligned Question Generation for Student Evaluation in Virtual Lab Settings:<span>How Closely Do LLMs Actually Align?</span></h1>
+<div class="authors"><span><a href="https://alexknipper.github.io/">R. Alexander Knipper<sup>1</sup></a></span> <span><a href="https://edpsych.education.wisc.edu/staff/dey-indrani/">Indrani Dey<sup>2</sup></a></span> <span><a href="https://souvikasarkar.github.io/">Souvika Sarkar<sup>3</sup></a></span> <span><a href="https://www.eng.auburn.edu/~naraynh/">Hari Narayanan<sup>4</sup></a></span> <span><a href="https://edpsych.education.wisc.edu/staff/puntambekar-sadhana/">Sadhana Puntambekar<sup>2</sup></a></span> <span><a href="https://karmake2.github.io/">Santu Karmaker<sup>1</sup></a></span></div>
+<div class="schools"><span><a href="https://github.com/BridgeAI-Lab"><sup>1</sup>Bridge-AI Lab</a>, <a href="https://www.ucf.edu/">University of Central Florida</a></span> <span><a href="https://www.wisc.edu/"><sup>2</sup>University of Wisconsin–Madison</a></span><br><span><a href="https://www.wichita.edu/"><sup>3</sup>Wichita State University</a></span> <span><a href="https://www.auburn.edu/"><sup>4</sup>Auburn University</a></span></div>
+<div class="links">
+<a href="https://arxiv.org/pdf/2510.06411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper</a>
+<a href="https://arxiv.org/abs/2510.06411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15"/></svg>arXiv</a>
+<a href="https://github.com/BridgeAI-Lab/SimPal-Question-Generation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a href="https://huggingface.co/datasets/BridgeAI-Lab/SimPal-Question-Generation"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0"/></svg>Benchmark</a></div></div>
+<main>
+<section id="abstract"><h2>Abstract</h2>
+<p>Virtual simulations offer valuable opportunities for hands-on, inquiry-based science learning, yet teachers often struggle to adapt them to fit their instructional goals. Third-party materials may not align with classroom needs, and developing custom resources can be time-consuming and difficult to scale. In this paper, we address this issue by presenting a conversational framework for instructional goal-aligned question generation that adapts virtual simulation content to teacher intent.</p>
+<p>Through natural language dialogue, large language models (LLMs) elicit instructional goals, construct structured intermediate representations of the simulation (knowledge units and relationships), and enable teachers to verify and refine them. We then generate classroom-ready questions grounded in both teacher intent and the structured simulation context, with mechanisms to ensure pedagogical alignment and cognitive variation.</p>
+<p>We evaluate this framework by generating over 1,100 questions across 19 open-source LLMs, analyzing structural adherence, linguistic clarity, and pedagogical alignment. Our results show that the proposed framework produces classroom-ready questions with consistently high quality ratings (up to 4.5/5 Likert points), with open-ended question formats and reasoning-focused question types outperforming more structured, recall-oriented formats (+0.29–0.39 Likert points).</p></section>
+<section id="framework"><h2>Alignment Framework</h2>
+<p>Suppose a teacher wants students to use observations from a virtual lab to explain how the angle at which a ball leaves the ground affects how far it travels horizontally. A question asking students to define displacement might fit the topic, but it would tell the teacher very little about how students interpret those observations.</p>
+<p>We begin by asking the teacher what they would like students to learn and what they can explore in the simulation. The model organizes that conversation into concepts (which we call <em>knowledge units</em>) and relationships between them. The teacher can review both before we use them to generate questions.</p>
+<a id="diagram" href="framework.png"><img src="framework.png" width="2397" height="711" alt="The teacher’s goals and simulation description inform knowledge units and relationships. The prompt curator combines these with the question and TELeR taxonomies to prompt a language model to generate a question bank."></a></section>
+<section id="findings"><h2>Key Findings</h2>
+<p>When we looked across the 19 models in our study, we were interested in two fairly different questions. Could we reliably extract the questions we asked for? And once we had them, how well did they fit what the teacher wanted to assess?</p>
+<div class="finding-tools"><span>5 recommendations</span><button type="button" id="toggle-findings" hidden>Expand all</button></div>
+<details><summary>Prioritize Structural Validity First</summary>
+<p>Suppose we ask for one question in each of five formats. Did we get all five? And did each question follow the rules for its format? The distinction was especially clear for free-response and fill-in-the-blank questions.</p>
+<figure class="comparison">
+<figcaption>Format accuracy and existence by question format · Table 3</figcaption>
+<table>
+<thead><tr><th scope="col">Question format</th><th scope="col">Format accuracy</th><th scope="col">Existence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Multiple choice</th><td>86.4%</td><td><strong>96.7%</strong></td></tr>
+<tr><th scope="row">Multiple select</th><td>99.2%</td><td>89.1%</td></tr>
+<tr><th scope="row">True/false</th><td><strong>99.9%</strong></td><td>94.0%</td></tr>
+<tr><th scope="row">Fill-in-the-blank</th><td>67.9%</td><td>93.6%</td></tr>
+<tr><th scope="row">Free response</th><td>99.6%</td><td>75.6%</td></tr>
+</tbody></table>
+<small>Format accuracy tells us how often a returned question followed the requested structure. Existence tells us how often that format appeared at all. Bold values mark the highest percentage in each column.</small>
+</figure>
+<p>For example, free-response questions almost always followed the requested format when we received them, but they were missing about a quarter of the time. Fill-in-the-blank questions appeared much more often, yet roughly one in three missed the format requirements. We check for both problems before reviewing the content.</p>
+</details>
+<details><summary>Select Models Strategically</summary>
+<p>How much does a larger model help? That depends on which part of the response we look at. Across the 19 models we tested, the 3–4B group returned readable JSON most often and included the most requested formats on average. The 7–8B group followed the format rules most closely, even though more formats were missing.</p>
+<figure class="comparison">
+<figcaption>Mean validity by model size · Calculated from Table 1</figcaption>
+<table>
+<thead><tr><th scope="col">Parameters</th><th scope="col">JSON</th><th scope="col">Format</th><th scope="col">Existence<br><small>out of 5</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Under 3B<small>5 models</small></th><td>73.9%</td><td>72.8%</td><td>4.33</td></tr>
+<tr><th scope="row">3–4B<small>6 models</small></th><td><strong>88.8%</strong></td><td>90.0%</td><td><strong>4.49</strong></td></tr>
+<tr><th scope="row">7–8B<small>8 models</small></th><td>73.2%</td><td><strong>95.0%</strong></td><td>3.87</td></tr>
+</tbody></table>
+<small>Each model counts equally. Bold values mark the highest mean in each column. B denotes billions of parameters.</small>
+</figure>
+<p>We’d try a few models on the same set of prompts and check all three measures together. A response can load perfectly well and still leave a teacher with only three of the five questions they asked for.</p>
+</details>
+<details><summary>Use Moderate Prompt Detail</summary>
+<p>We varied how much guidance we gave the model using four levels of the TELeR prompt taxonomy. Level 2 adds detail to a basic request, and Level 3 organizes that guidance into a list. We’d start with either of those. Level 2 had the highest JSON accuracy (80.0%), while Level 3 had the highest format accuracy (91.3%, Table 2). Describing an ideal response at Level 4 gave us the same mean quality rating as Levels 2 and 3 (4.35 out of 5, Table 6).</p>
+<figure><figcaption>JSON accuracy by prompt level · Table 2</figcaption>
+<div class="row"><span>Level 1</span><span aria-hidden="true" class="track" style="--x:72.000%"></span><span>79.6%</span></div>
+<div class="row"><span>Level 2</span><span aria-hidden="true" class="track" style="--x:80.000%"></span><span>80.0%</span></div>
+<div class="row"><span>Level 3</span><span aria-hidden="true" class="track" style="--x:14.000%"></span><span>76.7%</span></div>
+<div class="row"><span>Level 4</span><span aria-hidden="true" class="track" style="--x:20.000%"></span><span>77.0%</span></div>
+<div class="axis"><span>76%</span><span>77%</span><span>78%</span><span>79%</span><span>80%</span><span>81%</span></div><small>Each chart uses its own scale. Compare dot positions within this chart.</small></figure></details>
+<details><summary>Match Question Formats to Cognitive Goals</summary>
+<p>A true/false question may be all you need to check whether a student recalls a fact. If you’re interested in how they arrived at an answer, though, it helps to give them room to explain. Free response and multiple choice were close in overall quality (4.49 and 4.45 out of 5, respectively). When we looked at critical thinking alone, the gap widened to a full point (4.22 versus 3.22).</p>
+<figure><figcaption>Mean critical thinking rating out of 5 · Table 7</figcaption>
+<div class="row"><span>Multiple choice</span><span aria-hidden="true" class="track" style="--x:48.800%"></span><span>3.22</span></div>
+<div class="row"><span>Multiple select</span><span aria-hidden="true" class="track" style="--x:57.200%"></span><span>3.43</span></div>
+<div class="row"><span>True/false</span><span aria-hidden="true" class="track" style="--x:28.800%"></span><span>2.72</span></div>
+<div class="row"><span>Fill-in-the-blank</span><span aria-hidden="true" class="track" style="--x:23.600%"></span><span>2.59</span></div>
+<div class="row"><span>Free response</span><span aria-hidden="true" class="track" style="--x:88.800%"></span><span>4.22</span></div>
+<div class="axis"><span>2</span><span>2.5</span><span>3</span><span>3.5</span><span>4</span><span>4.5</span></div><small>Each chart uses its own scale. Compare dot positions within this chart.</small></figure></details>
+<details><summary>Be Intentional with Question Type Selection</summary>
+<p>Even within a single format, we can ask students to do quite different things. We might ask them to describe how two variables relate, or ask them to justify that description using their observations. Justification questions scored highest for both alignment with the teacher’s goals (4.58) and feasibility (4.54). In other words, the evaluators also judged that students could find the evidence they needed in the simulation.</p>
+<figure><figcaption>Mean instructional alignment rating out of 5 · Table 8</figcaption>
+<div class="row"><span>Conceptual</span><span aria-hidden="true" class="track" style="--x:29.600%"></span><span>3.87</span></div>
+<div class="row"><span>Cause and effect</span><span aria-hidden="true" class="track" style="--x:76.800%"></span><span>4.46</span></div>
+<div class="row"><span>Critical thinking</span><span aria-hidden="true" class="track" style="--x:64.800%"></span><span>4.31</span></div>
+<div class="row"><span>Relationship</span><span aria-hidden="true" class="track" style="--x:16.000%"></span><span>3.70</span></div>
+<div class="row"><span>Causal chain</span><span aria-hidden="true" class="track" style="--x:68.800%"></span><span>4.36</span></div>
+<div class="row"><span>Calculation</span><span aria-hidden="true" class="track" style="--x:66.400%"></span><span>4.33</span></div>
+<div class="row"><span>Justification</span><span aria-hidden="true" class="track" style="--x:86.400%"></span><span>4.58</span></div>
+<div class="axis"><span>3.5</span><span>3.75</span><span>4</span><span>4.25</span><span>4.5</span><span>4.75</span></div><small>Each chart uses its own scale. Compare dot positions within this chart.</small></figure></details>
+</section>
+<section id="evaluation"><h2>How We Evaluate Questions</h2>
+<p>We started with eight teacher conversations covering five simulations. For each conversation, we asked for seven question types in five formats. That gave us 35 requested questions per conversation. We repeated the process at four levels of prompt detail for each of the 19 models.</p>
+<h3>Validity</h3>
+<p>Suppose we ask for a fill-in-the-blank question and get a complete sentence with no blank. The model may have returned a question in the right place, but a student would have nowhere to put an answer. We use three measures to tell these cases apart.</p>
+<dl>
+<dt>JSON Load Accuracy</dt><dd>We divide the number of responses we can read as valid JSON objects by the number of generations. If 80 of 100 responses parse successfully, that’s 80%.</dd>
+<dt>Format Accuracy</dt><dd>We divide the number of outputs that follow the requested format by the number checked. The example above earns a point for presence but fails the format check.</dd>
+<dt>Existence Accuracy</dt><dd>We request five formats together and count one point for each format present. A response missing one format earns 4 out of 5. We average these counts across responses. When looking at one format, we report how often it appears.</dd>
+</dl>
+<h3>Quality</h3>
+<p>GPT-4.1, Gemini 2.0 and Claude 3.7 independently rated each question using the same ten criteria. For each criterion, the scale runs from 1 (“absolutely not”) to 5 (“yes, definitely”).</p>
+<ul>
+<li><strong>How does it read?</strong> We look at fluency, clarity, specificity, factual correctness and freedom from bias.</li>
+<li><strong>Does it fit the lesson?</strong> We consider relevance to the simulation, alignment with the teacher’s goals and practicality in the classroom.</li>
+<li><strong>What can students do with it?</strong> Feasibility asks whether the lab gives students enough information to answer. Critical thinking asks whether they need to reason or reflect.</li>
+</ul>
+<p>We combine the three evaluators’ ratings into a composite score for each question. The last two charts show means for individual criteria. For example, the 4.22 for free response is the mean critical thinking rating across questions in that format.</p>
+<h3>How Closely Did Evaluators Agree?</h3>
+<p>We wanted the people reviewing these questions to be familiar with both sides of the activity. We required teaching experience, familiarity with the subject matter covered in the simulations, and firsthand experience using PhET labs as a K–12 student.</p>
+<p>Two annotators independently scored the same 50 randomly sampled questions using the rubric and the lab goals. We measured consistency among raters with Krippendorff’s α. Overall agreement between the two human annotators was α = 0.69. We then compared their averaged ratings with each model’s ratings using Spearman’s rank correlation. The correlations ranged from 0.41 to 0.51, suggesting moderate agreement in how they ranked the questions.</p>
+</section>
+<section id="lab"><h2>Inside a Virtual Lab</h2>
+<p>In our preliminary study with four middle school science teachers, one concern was that some questions were too general. Let’s take a familiar example from 2D kinematics. If a ball follows a higher arc, does it always land farther away?</p>
+<p>In the simulation, compare the horizontal distance between the start and end of each path. For this example, the ball starts and ends at ground level, initial speed and gravity stay the same, and air resistance is off.</p>
+<iframe loading="lazy" allowfullscreen title="PhET Projectile Motion" src="https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html"></iframe>
+<div class="credit"><a href="https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html" target="_blank" rel="noopener">Open in a new tab ↗</a><span>PhET Interactive Simulations, University of Colorado Boulder</span></div>
+<h3>From Instructional Goals to Generated Questions</h3>
+<p>Suppose the teacher wants to know whether students can use their observations to explain how launch angle affects horizontal displacement. What would we need to know about the lab to write a question that gets at that idea?</p>
+<p>In this walkthrough, we follow that goal from the concepts students can measure to the relationship we want them to explain. In the last step, switch between five example questions we wrote for this page. Notice which formats let students show their reasoning and which let them recognize a pattern. You can explore the example independently of the simulation.</p>
+<div class="tour" role="region" aria-label="Question generation walkthrough" aria-roledescription="carousel">
+<div class="steps"><button>Goal</button><button>Units</button><button>Relations</button><button>Question</button></div>
+<div class="slides">
+<article><h4>Instructional Goal</h4><p>We’d like students to use their observations to explain how a ball’s <b>launch angle</b> affects its <i>horizontal displacement</i>.</p><p>Does the ball keep traveling farther as the angle gets steeper? We’d like students to identify where the pattern changes and use their observations to explain it.</p></article>
+<article><h4>Knowledge Units</h4><p><b>Launch angle</b> describes the initial direction of motion relative to the horizontal.</p><p><i>Horizontal displacement</i> is the change in the ball’s horizontal position from start to finish.</p><p>We keep <em>initial speed, gravity and the start and end heights</em> fixed.</p></article>
+<article><h4>Relationships</h4><p>Suppose a ball starts and lands at <em>the same height</em>, with <em>fixed initial speed and gravity and no air resistance</em>.</p><p>As the <b>launch angle</b> increases from 0° to 45°, the ball’s <i>horizontal displacement</i> increases. From 45° to 90°, it decreases. The ball spends longer in the air at steeper angles, but it also moves more slowly in the horizontal direction.</p></article>
+<article><h4>Generated Questions</h4>
+<label class="choice">Format <select id="format">
+<option>Free response</option><option>Multiple choice</option><option>Multiple select</option><option>True/false</option><option>Fill-in-the-blank</option>
+</select></label>
+<p>Use the <em>same lab conditions</em> for each trial. The ball starts and lands at ground level, with fixed initial speed and gravity and no air resistance.</p>
+<div id="variant" aria-live="polite">
+<div>A classmate thinks a higher arc always means a greater horizontal distance. What would you tell them? Use the <i>horizontal displacements</i> at <b>30°, 45° and 60°</b> to support your explanation.</div>
+<div hidden>Which pattern best describes <i>horizontal displacement</i> as the <b>angle</b> increases from 15° to 75°?<ol type="A"><li>It rises throughout.</li><li>It rises to a peak at 45°, then falls.</li><li>It falls to a minimum at 45°, then rises.</li></ol></div>
+<div hidden>Which changes in <b>angle</b> increase the ball’s <i>horizontal displacement</i>? Select all that apply.<ol type="A"><li>From 15° to 30°</li><li>From 30° to 45°</li><li>From 45° to 60°</li><li>From 60° to 75°</li></ol></div>
+<div hidden>True or false? A ball at <b>60°</b> reaches a greater height than one at <b>45°</b> but has a smaller <i>horizontal displacement</i>.</div>
+<div hidden>A student plots <i>horizontal displacement</i> for <b>angles</b> from 0° to 90°. The curve changes from increasing to decreasing at _____ degrees.</div>
+</div></article>
+</div>
+<div class="controls"><button id="prev">← Previous</button><span aria-live="polite"></span><button id="next">Next →</button></div>
+</div></section>
+</main><footer><a href="https://github.com/BridgeAI-Lab">Bridge-AI Lab</a> &nbsp; / &nbsp; Supported in part by NSF award #2452028</footer>
+<script>
+const findings = [...document.querySelectorAll('#findings details')];
+const toggleFindings = document.querySelector('#toggle-findings');
+const allOpen = () => findings.every(card => card.open);
+function syncFindings() {
+  toggleFindings.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+}
+findings.forEach(card => card.addEventListener('toggle', syncFindings));
+toggleFindings.addEventListener('click', () => {
+  const expand = !allOpen();
+  findings.forEach(card => { card.open = expand; });
+  syncFindings();
+});
+syncFindings();
+toggleFindings.hidden = false;
+
+applyTheme();
+document.querySelector('#theme').onclick = () => {
+  choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  try { localStorage.setItem('theme', choice); } catch {}
+};
+const sections = [...document.querySelectorAll('section')];
+const links = document.querySelectorAll('nav a:not(.up)');
+const up = document.querySelector('.up');
+function updateNav() {
+  up.classList.toggle('visible', scrollY > 320);
+  const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .32).pop();
+  links.forEach(link => {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', updateNav, {passive:true});
+addEventListener('resize', updateNav);
+updateNav();
+
+const format = document.querySelector('#format');
+format.onchange = () => {
+  document.querySelectorAll('#variant > div').forEach((item, i) => {
+    item.hidden = i !== format.selectedIndex;
+  });
+};
+format.onchange();
+const tabs = [...document.querySelectorAll('.steps button')];
+const slides = [...document.querySelectorAll('.slides article')];
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let currentStep = 0;
+function showStep(index) {
+  currentStep = Math.max(0, Math.min(index, slides.length - 1));
+  tabs[0].parentElement.style.setProperty("--step", currentStep);
+  slides.forEach((slide, i) => {
+    slide.inert = currentStep !== i;
+    slide.style.transform = 'translateX(' + (i-currentStep)*100 + '%)';
+    tabs[i].setAttribute('aria-pressed', i === currentStep);
+  });
+  prev.disabled = currentStep === 0;
+  next.disabled = currentStep === slides.length - 1;
+  document.querySelector('.controls span').textContent = (currentStep+1) + ' / ' + slides.length;
+}
+tabs.forEach((tab, i) => tab.onclick = () => showStep(i));
+prev.onclick = () => showStep(currentStep - 1);
+next.onclick = () => showStep(currentStep + 1);
+document.querySelector('.tour').onkeydown = event => {
+  if (event.target === format) return;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showStep(currentStep + (event.key === 'ArrowRight' ? 1 : -1));
+    tabs[currentStep].focus({preventScroll:true});
+  }
+};
+showStep(0);
+</script></body></html>
